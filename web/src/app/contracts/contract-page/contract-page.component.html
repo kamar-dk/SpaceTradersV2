@@ -1,0 +1,6 @@
+<h2>Contracts</h2>
+<div class="grid">
+    @for (contract of contracts(); track $index) {
+        <app-contract-card [contract]="contract" />
+    }
+</div>

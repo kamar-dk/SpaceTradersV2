@@ -1,0 +1,47 @@
+@let c = contract();
+
+<mat-card class="contract-card">
+    <mat-card-header>
+        <mat-card-title>{{ prettyName(c.type) }}</mat-card-title>
+        <mat-card-subtitle>{{ c.factionSymbol }}</mat-card-subtitle>
+        <span class="tag" [class]="status().toLowerCase()">{{ status() }}</span>
+    </mat-card-header>
+
+    <mat-card-content>
+        @for (d of c.terms.deliver ?? []; track d.tradeSymbol + d.destinationSymbol) {
+        <div class="delivery">
+            <div class="what">
+                <strong>{{ prettyName(d.tradeSymbol) }}</strong>
+                <span class="hint">-> {{ d.destinationSymbol }} </span>
+            </div>
+            <div class="meter">
+                <mat-progress-bar mode="determinate" [value]="percent(d.unitsFulfilled, d.unitsRequired)" />
+                <span>{{ d.unitsFulfilled }}/{{ d.unitsRequired }}</span>
+            </div>
+        </div>
+        }
+
+        <div class="pay">
+            <mat-icon>payments</mat-icon>
+            <span><strong>{{ totalPay().toLocaleString() }}</strong> cr</span>
+            <span class="hint">
+                ({{ c.terms.payment.onAccepted.toLocaleString() }} up front ·
+                {{ c.terms.payment.onFulfilled.toLocaleString() }} on delivery)
+            </span>
+        </div>
+
+
+        <!-- Deadline -->
+        @if (activeDeadline(); as d) {
+        <div class="deadline" [class.overdue]="(timeLeft() ?? 0) < 0">
+            <mat-icon>schedule</mat-icon>
+            <span>{{ deadlineLabel() }} {{ d | date: "d MMM, HH:mm" }}</span>
+            @if ((timeLeft() ?? 0) > 0) {
+            <span class="hint">({{ formatDuration(timeLeft()!) }} left)</span>
+            } @else {
+            <span class="hint">(overdue)</span>
+            }
+        </div>
+        }
+    </mat-card-content>
+</mat-card>

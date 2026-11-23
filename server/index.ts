@@ -8,6 +8,7 @@ import { getMarket } from "../core/market.ts";
 import { getSavedMarket } from "../core/marketStore.ts";
 import { getShipyard } from "../core/shipyard.ts";
 import { systemOf } from "../utils.ts";
+import { listContracts } from "../core/contracts.ts";
 import type { Market, Shipyard, Waypoint } from "../core/types.ts";
 
 const PORT = 3000;
@@ -116,6 +117,7 @@ const routes: Record<string, Handler> = {
         if (!system) throw new ApiError(400, "Missing ?system=");
         return getShipyardsCached(system);
     },
+    "/api/contracts": () => listContracts(),
 };
 
 // --- Routes: actions (POST) ---

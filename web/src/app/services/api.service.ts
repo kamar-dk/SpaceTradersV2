@@ -6,6 +6,7 @@ import type { Waypoint } from "../models/waypoint";
 import type { ApiShip, ShipNav } from "../models/ship";
 import type { Market } from "../models/market";
 import type { Shipyard } from "../models/shipyard";
+import type { Contract } from "../models/contract";
 
 @Injectable({ providedIn: "root" })
 export class ApiService {
@@ -37,5 +38,9 @@ export class ApiService {
 
     getShipyards(system: string): Observable<Shipyard[]> {
         return this.http.get<Shipyard[]>("/api/shipyards", { params: { system } });
+    }
+    
+    getContracts(): Observable<Contract[]> {
+        return this.http.get<Contract[]>("/api/contracts");
     }
 }

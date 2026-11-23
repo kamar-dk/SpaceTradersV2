@@ -7,4 +7,8 @@
         <mat-icon matListItemIcon>rocket_launch</mat-icon>
         <span matListItemTitle>Ships</span>
     </a>
+    <a mat-list-item routerLink="/contracts" routerLinkActive #contracts="routerLinkActive" [activated]="contracts.isActive">
+        <mat-icon matListItemIcon>contract</mat-icon>
+        <span matListItemTitle>Contracts</span>
+    </a>
 </mat-nav-list>
