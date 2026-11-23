@@ -73,11 +73,19 @@ export class ShipCardComponent {
         this.run(() => this.contractService.negotiate(this.ship().symbol));
     }
 
+    refuel(): void {
+        this.run(async () => {
+            const t = await this.shipsService.refuel(this.ship().symbol);
+            return `${this.name()} refuelled for ${t.totalPrice.toLocaleString()} cr`;
+        });
+    }
+
     // Runs an action, and shows the game's error message if it fails
-    private async run(action: () => Promise<void>): Promise<void> {
+    private async run(action: () => Promise<string | void>): Promise<void> {
         this.busy.set(true);
         try {
-            await action();
+            const message = await action();
+            if (message) this.snackBar.open(message, "OK", { duration: 3000 });
         } catch (e) {
             const message = e instanceof HttpErrorResponse ? (e.error?.error ?? e.message) : String(e);
             this.snackBar.open(message, "OK", { duration: 5000 });

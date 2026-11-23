@@ -16,6 +16,10 @@
             <mat-icon>handshake</mat-icon>
             <span>Negotiate contract</span>
         </button>
+        <button mat-menu-item (click)="refuel()">
+            <mat-icon>local_gas_station</mat-icon>
+            <span>Refuel</span>
+        </button>
         }
         @case ("IN_ORBIT") {
         <button mat-menu-item (click)="dock()">

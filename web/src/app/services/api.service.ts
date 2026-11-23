@@ -3,8 +3,8 @@ import { HttpClient } from "@angular/common/http";
 import type { Observable } from "rxjs";
 import type { Agent } from "../models/agent";
 import type { Waypoint } from "../models/waypoint";
-import type { ApiShip, ShipNav } from "../models/ship";
-import type { Market } from "../models/market";
+import type { ApiShip, ShipNav, ShipFuel } from "../models/ship";
+import type { Market, MarketTransaction } from "../models/market";
 import type { Shipyard } from "../models/shipyard";
 import type { ApiContract } from "../models/contract";
 
@@ -54,5 +54,9 @@ export class ApiService {
 
     fulfillContract(id: string): Observable<{ agent: Agent; contract: ApiContract }> {
         return this.http.post<{ agent: Agent; contract: ApiContract }>(`/api/contracts/${id}/fulfill`, null);
+    }
+
+    refuel(ship: string): Observable<{ agent: Agent; fuel: ShipFuel; transaction: MarketTransaction }> {
+        return this.http.post<{ agent: Agent; fuel: ShipFuel; transaction: MarketTransaction }>(`/api/ships/${ship}/refuel`, null);
     }
 }

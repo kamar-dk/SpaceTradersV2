@@ -19,8 +19,8 @@ function distance(a: { x: number; y: number }, b: { x: number; y: number }): num
 function fuelCost(dist: number, mode: FlightMode): number {
     const d = Math.max(1, Math.round(dist));
     switch (mode) {
-        case "DRIFT":   return 1;
-        case "BURN":    return 2 * d;
+        case "DRIFT": return 1;
+        case "BURN": return 2 * d;
         case "CRUISE":
         case "STEALTH": return d;
     }
@@ -72,7 +72,7 @@ export async function navigate(ship: string, waypoint: string) {
 }
 
 export function refuel(ship: string) {
-    return api<{ agent: Agent, fuel: ShipFuel, transaction: MarketTransaction}>(`/my/ships/${ship}/refuel`, {method: "POST"});
+    return api<{ agent: Agent, fuel: ShipFuel, transaction: MarketTransaction }>(`/my/ships/${ship}/refuel`, { method: "POST" });
 }
 
 export async function setFlightMode(ship: string, flightMode: FlightMode): Promise<ShipNav> {
@@ -98,7 +98,7 @@ export function estimateRoute(ship: Ship, from: Waypoint, to: Waypoint): { dista
                 seconds: travelSeconds(dist, ship.engine.speed, mode),
                 // Solar ships like the probe have no fuel tank and can always fly
                 possible: ship.fuel.capacity === 0 || fuel <= ship.fuel.current,
-            }; 
+            };
         })
     }
 }
@@ -109,7 +109,7 @@ export type FlyOptions = {
 };
 
 export async function flyTo(ship: string, waypoint: string, options: FlyOptions = {}): Promise<void> {
-    const { wait = sleep, onDepart = () => {} } = options;
+    const { wait = sleep, onDepart = () => { } } = options;
 
     let s = await getShip(ship);
     if (s.nav.status === "IN_TRANSIT") {

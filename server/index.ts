@@ -3,7 +3,7 @@ import { ApiError } from "../core/api.ts";
 import { getAgent } from "../core/agent.ts";
 import { listShips } from "../core/ships.ts";
 import { listWaypoints } from "../core/systems.ts";
-import { dock, orbit } from "../core/navigation.ts";
+import { dock, orbit, refuel } from "../core/navigation.ts";
 import { getMarket } from "../core/market.ts";
 import { getSavedMarket } from "../core/marketStore.ts";
 import { getShipyard } from "../core/shipyard.ts";
@@ -129,6 +129,7 @@ type ActionRoute = { pattern: RegExp; handler: (ship: string) => Promise<unknown
 const actionRoutes: ActionRoute[] = [
     { pattern: /^\/api\/ships\/([^/]+)\/orbit$/, handler: async (ship) => ({ nav: await orbit(ship) }) },
     { pattern: /^\/api\/ships\/([^/]+)\/dock$/, handler: async (ship) => ({ nav: await dock(ship) }) },
+    { pattern: /^\/api\/ships\/([^/]+)\/refuel$/, handler: async (ship) => refuel(ship) },
     { pattern: /^\/api\/ships\/([^/]+)\/negotiate$/, handler: async (ship) => ({ contract: await negotiate(ship) }) },
     { pattern: /^\/api\/contracts\/([^/]+)\/accept$/, handler: (id) => accept(id) },
     { pattern: /^\/api\/contracts\/([^/]+)\/fulfill$/, handler: (id) => fulfill(id) },

@@ -3,12 +3,15 @@ import { takeUntilDestroyed, toSignal } from "@angular/core/rxjs-interop";
 import { catchError, EMPTY, switchMap, timer, map, firstValueFrom } from "rxjs";
 import { ApiService } from "./api.service";
 import type { Ship, ApiShip } from "../models/ship";
+import { AgentService } from "./agent.service";
+import type { MarketTransaction } from "../models/market";
 
 const REFRESH_MS = 15_000;
 
 @Injectable({ providedIn: "root" })
 export class ShipsService {
     private api = inject(ApiService);
+    private agentService = inject(AgentService);
 
     private store = signal(new Map<string, Ship>())
 
@@ -48,6 +51,13 @@ export class ShipsService {
     async dock(symbol: string): Promise<void> {
         const { nav } = await firstValueFrom(this.api.dock(symbol));
         this.patch(symbol, { nav });
+    }
+
+    async refuel(symbol: string): Promise<MarketTransaction> {
+        const { agent, fuel, transaction } = await firstValueFrom(this.api.refuel(symbol));
+        this.patch(symbol, { fuel });
+        this.agentService.setCredits(agent.credits);
+        return transaction;
     }
 
     // --- Writing ---
