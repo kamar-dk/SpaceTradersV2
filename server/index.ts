@@ -8,7 +8,7 @@ import { getMarket } from "../core/market.ts";
 import { getSavedMarket } from "../core/marketStore.ts";
 import { getShipyard } from "../core/shipyard.ts";
 import { systemOf } from "../utils.ts";
-import { listContracts } from "../core/contracts.ts";
+import { listContracts, accept, negotiate, fulfill } from "../core/contracts.ts";
 import type { Market, Shipyard, Waypoint } from "../core/types.ts";
 
 const PORT = 3000;
@@ -129,6 +129,9 @@ type ActionRoute = { pattern: RegExp; handler: (ship: string) => Promise<unknown
 const actionRoutes: ActionRoute[] = [
     { pattern: /^\/api\/ships\/([^/]+)\/orbit$/, handler: async (ship) => ({ nav: await orbit(ship) }) },
     { pattern: /^\/api\/ships\/([^/]+)\/dock$/, handler: async (ship) => ({ nav: await dock(ship) }) },
+    { pattern: /^\/api\/ships\/([^/]+)\/negotiate$/, handler: async (ship) => ({ contract: await negotiate(ship) }) },
+    { pattern: /^\/api\/contracts\/([^/]+)\/accept$/, handler: (id) => accept(id) },
+    { pattern: /^\/api\/contracts\/([^/]+)\/fulfill$/, handler: (id) => fulfill(id) },
 ];
 
 // Finds the handler for a request, or undefined if there is none

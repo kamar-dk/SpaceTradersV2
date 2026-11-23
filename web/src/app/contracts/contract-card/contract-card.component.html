@@ -1,6 +1,30 @@
 @let c = contract();
 
 <mat-card class="contract-card">
+
+    @if (status() !== "FULFILLED") {
+    <button mat-icon-button class="menu-button" aria-label="Contract actions" [matMenuTriggerFor]="actions"
+        [disabled]="busy()" (click)="$event.stopPropagation()">
+        <mat-icon>more_vert</mat-icon>
+    </button>
+    }
+    <mat-menu #actions="matMenu">
+        @switch (status()) {
+        @case ("OFFERED") {
+        <button mat-menu-item (click)="accept()">
+            <mat-icon>check_circle</mat-icon>
+            <span>Accept</span>
+        </button>
+        }
+        @case ("ACCEPTED") {
+        <button mat-menu-item (click)="fulfill()" [disabled]="!canFulfill()">
+            <mat-icon>task_alt</mat-icon>
+            <span>Fulfill</span>
+        </button>
+        }
+        }
+    </mat-menu>
+
     <mat-card-header>
         <mat-card-title>{{ prettyName(c.type) }}</mat-card-title>
         <mat-card-subtitle>{{ c.factionSymbol }}</mat-card-subtitle>

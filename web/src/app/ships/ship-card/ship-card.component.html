@@ -1,31 +1,34 @@
 <mat-card class="ship-card" [class.compact]="compact()" [attr.title]="ship().symbol">
     <!-- Actions menu in the top-right corner -->
-    <button mat-icon-button class="menu-button" aria-label="Ship actions"
-            [matMenuTriggerFor]="actions" [disabled]="busy()"
-            (click)="$event.stopPropagation()">
+    <button mat-icon-button class="menu-button" aria-label="Ship actions" [matMenuTriggerFor]="actions"
+        [disabled]="busy()" (click)="$event.stopPropagation()">
         <mat-icon>more_vert</mat-icon>
     </button>
 
     <mat-menu #actions="matMenu">
         @switch (ship().nav.status) {
-            @case ("DOCKED") {
-                <button mat-menu-item (click)="orbit()">
-                    <mat-icon>satellite_alt</mat-icon>
-                    <span>Orbit</span>
-                </button>
-            }
-            @case ("IN_ORBIT") {
-                <button mat-menu-item (click)="dock()">
-                    <mat-icon>anchor</mat-icon>
-                    <span>Dock</span>
-                </button>
-            }
-            @default {
-                <button mat-menu-item disabled>
-                    <mat-icon>rocket_launch</mat-icon>
-                    <span>In transit</span>
-                </button>
-            }
+        @case ("DOCKED") {
+        <button mat-menu-item (click)="orbit()">
+            <mat-icon>satellite_alt</mat-icon>
+            <span>Orbit</span>
+        </button>
+        <button mat-menu-item (click)="negotiateContract()">
+            <mat-icon>handshake</mat-icon>
+            <span>Negotiate contract</span>
+        </button>
+        }
+        @case ("IN_ORBIT") {
+        <button mat-menu-item (click)="dock()">
+            <mat-icon>anchor</mat-icon>
+            <span>Dock</span>
+        </button>
+        }
+        @default {
+        <button mat-menu-item disabled>
+            <mat-icon>rocket_launch</mat-icon>
+            <span>In transit</span>
+        </button>
+        }
         }
     </mat-menu>
 
@@ -41,39 +44,39 @@
         </div>
 
         @if (ship().fuel.capacity > 0) {
-            <div class="meter">
-                <span>Fuel</span>
-                <mat-progress-bar mode="determinate" [value]="fuelPercent()" />
-                <span>{{ ship().fuel.current }}/{{ ship().fuel.capacity }}</span>
-            </div>
+        <div class="meter">
+            <span>Fuel</span>
+            <mat-progress-bar mode="determinate" [value]="fuelPercent()" />
+            <span>{{ ship().fuel.current }}/{{ ship().fuel.capacity }}</span>
+        </div>
         }
 
         @if (ship().cargo.capacity > 0) {
-            <div class="meter">
-                <span>Cargo</span>
-                <mat-progress-bar mode="determinate" [value]="cargoPercent()" />
-                <span>{{ ship().cargo.units }}/{{ ship().cargo.capacity }}</span>
-            </div>
+        <div class="meter">
+            <span>Cargo</span>
+            <mat-progress-bar mode="determinate" [value]="cargoPercent()" />
+            <span>{{ ship().cargo.units }}/{{ ship().cargo.capacity }}</span>
+        </div>
         }
 
         @if (!compact()) {
-            @if (ship().cargo.inventory.length) {
-                <h4>Cargo</h4>
-                <ul>
-                    @for (item of ship().cargo.inventory; track item.symbol) {
-                        <li>{{ item.units }}× {{ item.name }}</li>
-                    }
-                </ul>
+        @if (ship().cargo.inventory.length) {
+        <h4>Cargo</h4>
+        <ul>
+            @for (item of ship().cargo.inventory; track item.symbol) {
+            <li>{{ item.units }}× {{ item.name }}</li>
             }
+        </ul>
+        }
 
-            @if (ship().mounts.length) {
-                <h4>Mounts</h4>
-                <ul>
-                    @for (mount of ship().mounts; track $index) {
-                        <li>{{ mount.name }}</li>
-                    }
-                </ul>
+        @if (ship().mounts.length) {
+        <h4>Mounts</h4>
+        <ul>
+            @for (mount of ship().mounts; track $index) {
+            <li>{{ mount.name }}</li>
             }
+        </ul>
+        }
         }
     </mat-card-content>
 </mat-card>
